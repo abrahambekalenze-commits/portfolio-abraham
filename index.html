@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#0071e3">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>NZE BEKALE Abraham – Portfolio</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <canvas id="synapseCanvas" class="synapse-bg"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">Abraham</a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="mobileNavMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="mobileNavMenu">
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#skills-viz">Compétences</a></li>
+                <li><a href="#formation">Formation</a></li>
+                <li><a href="#projects">Projets</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème (clair ou sombre)">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="profile-container fade-in">
+                <div class="profile-image-wrapper">
+                    <img src="Abraham.jpg" alt="Photo de NZE BEKALE Abraham" class="profile-image">
+
+                    <div class="floating-icon icon-1" title="Windows Server">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                            <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                            <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                        </svg>
+                    </div>
+                    <div class="floating-icon icon-2" title="Réseau">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                    </div>
+                    <div class="floating-icon icon-3" title="Wi-Fi">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                            <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                        </svg>
+                    </div>
+                    <div class="floating-icon icon-4" title="Invite de commandes">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="4 17 10 11 4 5"></polyline>
+                            <line x1="12" y1="19" x2="20" y2="19"></line>
+                        </svg>
+                    </div>
+                    <div class="floating-icon icon-5" title="Windows 11">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                    </div>
+                    <div class="floating-icon icon-6" title="VMware (machines virtuelles)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <h1 class="hero-title fade-in-delay">Bonjour, je suis <span class="highlight typing-text">NZE BEKALE Abraham</span></h1>
+            <p class="hero-subtitle fade-in-delay-2">Étudiant en informatique de gestion (IG) à l’INSG</p>
+            <p class="hero-description fade-in-delay-3">Passionné par les réseaux et systèmes, et désireux de les apprendre</p>
+            <div class="hero-cta fade-in-delay-4">
+                <a href="#contact" class="btn btn-primary">Contactez-moi</a>
+                <a href="CV Stage.pdf" class="btn btn-secondary" download>Télécharger mon CV</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">À propos de moi</h2>
+
+            <div class="quick-links">
+                <a href="https://linkedin.com/in/abraham-bekale-nze-216352366" target="_blank" rel="noopener noreferrer" class="quick-link-card">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                        <rect x="2" y="9" width="4" height="12"></rect>
+                        <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                    <span>LinkedIn</span>
+                </a>
+
+                <a href="mailto:abrahambekalenze@gmail.com" class="quick-link-card">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    <span>Email</span>
+                </a>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Je suis NZE BEKALE Abraham, étudiant en 3 ème année licence Informatique de Gestion à l’Institut National des Sciences de Gestion (INSG) à Libreville au Gabon, avec une spécialisation en Réseaux et Systèmes. Au cours de ma formation j’acquiers des compétences dans le domaine des réseaux informatiques, de l’administration des systèmes et de la gestion des réseaux. </p>
+                    <p>Étudiant motivé, je souhaite consolider ces acquis en situation réelle et apprendre auprès de professionnels expérimentés.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills-viz" class="skills-visualization">
+        <div class="container">
+            <h2 class="section-title">Compétences techniques</h2>
+            <canvas id="skillsRadar" style="display:none" aria-hidden="true"></canvas>
+
+            <div class="skills-viz-grid">
+                <div class="competences-container">
+                    <h3 class="viz-subtitle">Réseaux et systèmes</h3>
+                    <div class="competences-liste">
+
+                        <div class="competence-groupe">
+                            <div class="competence-entete">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                                    <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                                    <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                                    <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                                </svg>
+                                <h4>Réseaux</h4>
+                            </div>
+                            <ul class="competence-puces">
+                                <li>Adressage IP</li>
+                                <li>DHCP</li>
+                                <li>Tests de communication (ping, ipconfig)</li>
+                            </ul>
+                        </div>
+
+                        <div class="competence-groupe">
+                            <div class="competence-entete">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                                    <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                                    <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                    <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                                </svg>
+                                <h4>Systèmes</h4>
+                            </div>
+                            <ul class="competence-puces">
+                                <li>Windows Server 2022</li>
+                                <li>Active Directory</li>
+                                <li>Comptes utilisateurs</li>
+                                <li>Intégration de Windows 11 au domaine</li>
+                            </ul>
+                        </div>
+
+                        <div class="competence-groupe">
+                            <div class="competence-entete">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                                </svg>
+                                <h4>Virtualisation</h4>
+                            </div>
+                            <ul class="competence-puces">
+                                <li>Machines virtuelles avec VMware</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="tech-stack-container">
+                    <h3 class="viz-subtitle">Outils et technologies</h3>
+                    <div class="tech-stack-grid">
+
+                        <div class="tech-item outil" data-tech="vmware">
+                            <svg class="outil__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                            </svg>
+                            <span class="outil__nom">VMware</span>
+                            <span class="outil__desc">Machines virtuelles</span>
+                        </div>
+
+                        <div class="tech-item outil" data-tech="windows-server">
+                            <svg class="outil__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                            </svg>
+                            <span class="outil__nom">Windows Server 2022</span>
+                            <span class="outil__desc">Serveur du réseau</span>
+                        </div>
+
+                        <div class="tech-item outil" data-tech="active-directory">
+                            <svg class="outil__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="18" cy="5" r="3"></circle>
+                                <circle cx="6" cy="12" r="3"></circle>
+                                <circle cx="18" cy="19" r="3"></circle>
+                                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                            </svg>
+                            <span class="outil__nom">Active Directory</span>
+                            <span class="outil__desc">Domaine et comptes</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="formation" class="certifications">
+        <div class="container">
+            <h2 class="section-title">Formation académique</h2>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <h3>Licence Double compétences</h3>
+                    <p class="cert-issuer">Institut National des Sciences de Gestion (INSG), Libreville</p>
+                    <p class="cert-issuer">Niveau L3 (en cours)</p>
+                    <p class="cert-issuer">Niveau L2</p>
+                    <p class="cert-issuer">Niveau L1</p>
+                </div>
+                <div class="cert-card">
+                    <h3>Baccalauréat Scientifique</h3>
+                    <p class="cert-issuer">Série D</p>
+                    <h3>Brevet d’Étude du Premier Cycle</h3>
+                    <p class="cert-issuer">BEPC</p>
+                    <h3>Certificat d’Étude Primaire</h3>
+                    <p class="cert-issuer">CEP</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">Mes projets Académiques</h2>
+            <div class="projects-grid">
+
+                <article class="project-card">
+                    <div class="project-content">
+                        <h3>Installation de Windows Server 2022</h3>
+                        <p>Installation et configuration de Windows Server 2022 pour gérer un réseau informatique.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Windows Server 2022</span>
+                            <span class="project-tag">VMware</span>
+                        </div>
+                        <a href="Doc1.pdf" target="_blank" rel="noopener noreferrer" class="project-link">Voir le schéma ↗</a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-content">
+                        <h3>Domaine Active Directory</h3>
+                        <p>Création d’un domaine, création de comptes utilisateurs et intégration d’un ordinateur Windows 11 au domaine.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Active Directory (AD DS)</span>
+                            <span class="project-tag">Windows 11</span>
+                        </div>
+                        <a href="Doc2.pdf" target="_blank" rel="noopener noreferrer" class="project-link">Voir le schéma ↗</a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-content">
+                        <h3>Adressage IP et DHCP</h3>
+                        <p>Configuration de l’adressage IP, attribution automatique des adresses avec DHCP et tests de communication entre le serveur et le client.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">DHCP</span>
+                            <span class="project-tag">CMD</span>
+                            <span class="project-tag">ping</span>
+                            <span class="project-tag">ipconfig</span>
+                        </div>
+                        <a href="Doc3.pdf" target="_blank" rel="noopener noreferrer" class="project-link">Voir le schéma ↗</a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Connectons-nous</h2>
+            <p class="contact-subtitle">Contactez-moi et envoyez-moi un message.</p>
+            <div class="contact-links">
+                <a href="https://linkedin.com/in/abraham-bekale-nze-216352366" target="_blank" rel="noopener noreferrer" class="contact-card">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                        <rect x="2" y="9" width="4" height="12"></rect>
+                        <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                    <h3>LinkedIn</h3>
+                    <p>Connectez-vous professionnellement</p>
+                </a>
+
+                <a href="mailto:abrahambekalenze@gmail.com" class="contact-card">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    <h3>Email</h3>
+                    <p>Envoyer un message</p>
+                </a>
+
+                <a href="https://wa.me/24160036463" target="_blank" class="contact-card">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <h3>WhatsApp</h3>
+                    <p>Envoyer un message</p>
+                </a>
+
+                <div class="contact-card">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.89.33 1.77.63 2.61a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.47-1.15a2 2 0 0 1 2.11-.45c.84.3 1.72.51 2.61.63A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    <h3>Téléphone</h3>
+                    <p>+241 60 03 64 63</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="backToTopContainer" class="back-to-top-container">
+        <div id="backToTopMenu" class="back-to-top-nav" role="menu" aria-hidden="true">
+            <button class="back-to-top-option" type="button" data-target="home" role="menuitem">Accueil</button>
+            <button class="back-to-top-option" type="button" data-target="about" role="menuitem">À propos</button>
+            <button class="back-to-top-option" type="button" data-target="projects" role="menuitem">Projets</button>
+            <button class="back-to-top-option" type="button" data-target="contact" role="menuitem">Contact</button>
+        </div>
+        <button id="backToTopBtn" class="back-to-top" aria-label="Navigation rapide" aria-haspopup="true" aria-expanded="false" aria-controls="backToTopMenu">
+            ↑
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 NZE BEKALE Abraham. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
