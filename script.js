@@ -1,5 +1,13 @@
 const NOM_AFFICHE = 'NZE BEKALE Abraham';
 
+/* Thème : appliqué tout de suite pour éviter un flash de thème clair */
+const htmlElement = document.documentElement;
+try {
+    htmlElement.dataset.theme = localStorage.getItem('theme') || 'light';
+} catch (e) {
+    htmlElement.dataset.theme = 'light';
+}
+
 const portfolioLogo = document.querySelector('.nav-logo');
 if (portfolioLogo) {
     portfolioLogo.style.cursor = 'pointer';
@@ -65,8 +73,14 @@ function initSynapseBackground() {
 
     function resizeCanvas() {
         const dpr = globalThis.devicePixelRatio || 1;
-        width = globalThis.innerWidth;
-        height = globalThis.innerHeight;
+        const newWidth = globalThis.innerWidth;
+        const newHeight = globalThis.innerHeight;
+        // On ne régénère les points que si la largeur change
+        // (évite de tout mélanger quand la barre d'adresse mobile apparaît ou disparaît)
+        const widthChanged = newWidth !== width;
+
+        width = newWidth;
+        height = newHeight;
 
         canvas.width = Math.floor(width * dpr);
         canvas.height = Math.floor(height * dpr);
@@ -74,7 +88,10 @@ function initSynapseBackground() {
         canvas.style.height = `${height}px`;
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        createNodes();
+
+        if (widthChanged || nodes.length === 0) {
+            createNodes();
+        }
     }
 
     function draw(timestamp) {
@@ -97,8 +114,15 @@ function initSynapseBackground() {
             node.x += node.vx;
             node.y += node.vy;
 
-            if (node.x <= 0 || node.x >= width) node.vx *= -1;
-            if (node.y <= 0 || node.y >= height) node.vy *= -1;
+            // Rebond sur les bords + repositionnement dans l'écran
+            if (node.x <= 0 || node.x >= width) {
+                node.vx *= -1;
+                node.x = Math.min(Math.max(node.x, 0), width);
+            }
+            if (node.y <= 0 || node.y >= height) {
+                node.vy *= -1;
+                node.y = Math.min(Math.max(node.y, 0), height);
+            }
 
             ctx.beginPath();
             ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
@@ -156,6 +180,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 
+/* Apparition des éléments au défilement */
 const observerOptions = {
     threshold: 0.1,
     rootMargin: '0px 0px -100px 0px'
@@ -164,8 +189,15 @@ const observerOptions = {
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
+            const el = entry.target;
+            el.classList.add('visible');
+            observer.unobserve(el);
+
+            // On retire les classes une fois l'animation finie,
+            // pour que les effets :hover du CSS reprennent la main
+            setTimeout(() => {
+                el.classList.remove('reveal', 'visible');
+            }, 800);
         }
     });
 }, observerOptions);
@@ -324,65 +356,39 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
+    /* Éléments qui apparaissent au défilement (via les classes .reveal / .visible) */
     const animateElements = document.querySelectorAll('.competence-groupe, .project-card, .contact-card, .about-text, .cert-card');
 
-    animateElements.forEach(el => {
-        if (disableHeavyMotion) {
-            el.style.opacity = '1';
-            el.style.transform = 'none';
-            el.style.transition = 'none';
-        } else {
-            el.style.opacity = '0';
-            el.style.transform = isMobileViewport ? 'translateY(16px)' : 'translateY(30px)';
-            el.style.transition = isMobileViewport
-                ? 'all 0.45s cubic-bezier(0.4, 0, 0.2, 1)'
-                : 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+    if (!disableHeavyMotion) {
+        animateElements.forEach(el => {
+            el.classList.add('reveal');
             observer.observe(el);
-        }
-    });
+        });
+    }
 
 
+    /* Bouton de changement de thème */
     const themeToggle = document.getElementById('themeToggle');
-    const htmlElement = document.documentElement;
     const navbar = document.querySelector('.navbar');
-
-    let savedTheme = 'light';
-    try {
-        savedTheme = localStorage.getItem('theme') || 'light';
-    } catch (e) {
-        savedTheme = 'light';
-    }
-    htmlElement.dataset.theme = savedTheme;
-
-    function updateNavbarBackground() {
-        const isDark = htmlElement.dataset.theme === 'dark';
-        const currentScroll = window.pageYOffset;
-
-        if (navbar) {
-            if (currentScroll <= 0) {
-                navbar.style.background = isDark ? 'rgba(0, 0, 0, 0.8)' : 'rgba(255, 255, 255, 0.8)';
-            } else {
-                navbar.style.background = isDark ? 'rgba(0, 0, 0, 0.95)' : 'rgba(255, 255, 255, 0.95)';
-            }
-        }
-    }
 
     if (themeToggle) {
         themeToggle.addEventListener('click', () => {
-            const currentTheme = htmlElement.dataset.theme;
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            const newTheme = htmlElement.dataset.theme === 'light' ? 'dark' : 'light';
 
             htmlElement.dataset.theme = newTheme;
             try {
                 localStorage.setItem('theme', newTheme);
             } catch (e) {
-                
+                // Stockage indisponible : le thème ne sera simplement pas mémorisé
             }
-            updateNavbarBackground();
         });
     }
 
-    updateNavbarBackground();
+    function updateNavbarState() {
+        if (navbar) {
+            navbar.classList.toggle('scrolled', window.scrollY > 0);
+        }
+    }
 
     const hero = document.querySelector('.hero-content');
 
@@ -395,7 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const scrolled = window.pageYOffset;
+        const scrolled = window.scrollY;
         hero.style.transform = `translateY(${scrolled * 0.3}px)`;
         hero.style.opacity = String(Math.max(0, 1 - scrolled / 700));
     }
@@ -431,7 +437,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         ticking = true;
         globalThis.requestAnimationFrame(() => {
-            updateNavbarBackground();
+            updateNavbarState();
             setActiveLink();
             updateParallax();
             ticking = false;
@@ -440,7 +446,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('scroll', onScroll, { passive: true });
 
+    updateNavbarState();
     updateParallax();
     setActiveLink();
 });
-

@@ -212,7 +212,7 @@ section > .container,
     width: 100%;
 }
 
-/* Theme Toggle */
+/* Bouton de thème */
 .theme-toggle {
     background: none;
     border: none;
@@ -377,12 +377,13 @@ section > .container,
     animation: float 3s ease-in-out infinite 2.5s;
 }
 
+/* On anime "translate" (et non "transform") pour que l'effet :hover reste actif */
 @keyframes float {
     0%, 100% {
-        transform: translateY(0);
+        translate: 0 0;
     }
     50% {
-        transform: translateY(-15px);
+        translate: 0 -15px;
     }
 }
 
@@ -551,7 +552,7 @@ section > .container,
     }
 }
 
-/* Fade In Animations */
+/* Animations d'apparition (page d'accueil) */
 .fade-in {
     animation: fadeIn 1s ease-out;
 }
@@ -689,7 +690,7 @@ section {
     margin-right: auto;
 }
 
-/* Certifications Section */
+/* Section Formation */
 .certifications {
     background: var(--card-background);
     padding: 80px 20px;
@@ -697,7 +698,7 @@ section {
 
 .cert-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 30px;
     max-width: 1000px;
     margin: 0 auto;
@@ -745,32 +746,6 @@ section {
     margin-bottom: 20px;
 }
 
-.cert-download {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 20px;
-    background: var(--accent-color);
-    color: white;
-    text-decoration: none;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: var(--transition);
-    margin-top: auto;
-}
-
-.cert-download:hover {
-    background: #005bb5;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3);
-}
-
-.cert-download svg {
-    width: 18px;
-    height: 18px;
-}
-
 
 .projects {
     background: var(--background);
@@ -805,7 +780,7 @@ section {
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
     gap: 30px;
     max-width: 1200px;
     margin: 0 auto;
@@ -976,6 +951,43 @@ section {
     transform: scale(1.1);
 }
 
+/* Carte téléphone : texte simple, aucun effet au survol, non cliquable */
+.contact-card-static,
+.contact-card-static:hover {
+    transform: none;
+    cursor: default;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.68) 0%, rgba(245, 245, 247, 0.56) 100%);
+}
+
+[data-theme="dark"] .contact-card-static,
+[data-theme="dark"] .contact-card-static:hover {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    background: linear-gradient(160deg, rgba(38, 38, 42, 0.66) 0%, rgba(26, 26, 30, 0.58) 100%);
+}
+
+.contact-card-static:hover svg {
+    transform: none;
+}
+
+.contact-card-static p {
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+/* Icône WhatsApp (Font Awesome), alignée sur la taille des icônes SVG */
+.fa-whatsapp {
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--accent-color);
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.contact-card:hover .fa-whatsapp {
+    transform: scale(1.1);
+}
+
 .contact-card h3 {
     font-size: 1.5rem;
     font-weight: 600;
@@ -993,14 +1005,16 @@ section {
     right: 24px;
     bottom: 28px;
     opacity: 0;
+    visibility: hidden;
     transform: translateY(10px);
     pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
     z-index: 1200;
 }
 
 .back-to-top-container.show {
     opacity: 1;
+    visibility: visible;
     transform: translateY(0);
     pointer-events: auto;
 }
@@ -1039,13 +1053,15 @@ section {
     flex-direction: column;
     gap: 8px;
     opacity: 0;
+    visibility: hidden;
     transform: translateY(8px) scale(0.98);
     pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
 }
 
 .back-to-top-container.open .back-to-top-nav {
     opacity: 1;
+    visibility: visible;
     transform: translateY(0) scale(1);
     pointer-events: auto;
 }
@@ -1102,7 +1118,7 @@ section {
 
 .skills-viz-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 40px;
     max-width: 1200px;
     margin: 0 auto;
@@ -1189,11 +1205,11 @@ section {
     text-align: center;
     gap: 10px;
     transition: var(--transition);
-    cursor: pointer;
     position: relative;
     overflow: hidden;
     border: 1px solid rgba(128, 128, 128, 0.2);
-    animation: fadeInUp 0.6s ease forwards;
+    /* "backwards" (et non "forwards") pour ne pas bloquer l'effet :hover */
+    animation: fadeInUp 0.6s ease backwards;
 }
 
 .tech-item::before {
@@ -1308,6 +1324,7 @@ section {
     }
 
     .nav-container {
+        width: 100%;
         max-width: 1200px;
         margin: 0 auto;
         padding: 15px;
@@ -1321,16 +1338,31 @@ section {
         justify-content: space-between;
     }
 
-    .navbar {
+    /* Le flou est mis sur un pseudo-élément : un backdrop-filter sur .navbar
+       empêcherait le menu et l'overlay (position: fixed) de couvrir l'écran. */
+    .navbar::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
         background: rgba(255, 255, 255, 0.72);
         backdrop-filter: saturate(180%) blur(20px);
         -webkit-backdrop-filter: saturate(180%) blur(20px);
         border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        transition: background 0.3s ease;
     }
 
-    [data-theme="dark"] .navbar {
+    .navbar.scrolled::before {
+        background: rgba(255, 255, 255, 0.95);
+    }
+
+    [data-theme="dark"] .navbar::before {
         background: rgba(29, 29, 31, 0.72);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        border-bottom-color: rgba(255, 255, 255, 0.12);
+    }
+
+    [data-theme="dark"] .navbar.scrolled::before {
+        background: rgba(0, 0, 0, 0.95);
     }
 
     .mobile-menu-toggle {
@@ -1351,6 +1383,7 @@ section {
         width: fit-content;
         max-width: 250px;
         height: 100vh;
+        height: 100dvh;
         margin: 0;
         padding: 90px 20px 24px;
         background: rgba(255, 255, 255, 0.96);
@@ -1432,8 +1465,7 @@ section {
         transform: translateY(-7px) rotate(-45deg);
     }
 
-    .nav-menu a,
-    .yayy-btn {
+    .nav-menu a {
         font-size: 1.05rem;
         padding: 10px 2px;
         min-height: 44px;
@@ -1442,11 +1474,13 @@ section {
         width: auto;
     }
 
-    .yayy-btn {
-        justify-content: flex-start !important;
+    section {
+        padding: 60px 15px;
     }
 
-    section {
+    .certifications,
+    .projects,
+    .skills-visualization {
         padding: 60px 15px;
     }
 
@@ -1575,16 +1609,6 @@ section {
         padding: 25px 20px;
     }
 
-    .cert-download {
-        padding: 8px 16px;
-        font-size: 0.95rem;
-    }
-
-    .cert-download svg {
-        width: 14px !important;
-        height: 14px !important;
-    }
-
     .about-text p,
     .project-content p,
     .contact-card p,
@@ -1593,13 +1617,13 @@ section {
     }
 
     .skills-viz-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 30px;
     }
 
     .contact-links {
-        grid-template-columns: repeat(3, 1fr);
-        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
     }
 
     .contact-card {
@@ -1609,6 +1633,10 @@ section {
     .contact-card svg {
         width: 28px !important;
         height: 28px !important;
+    }
+
+    .fa-whatsapp {
+        font-size: 1.75rem;
     }
 
     .back-to-top-container {
@@ -1652,12 +1680,16 @@ section {
         gap: 18px;
     }
 
-    .nav-menu a,
-    .yayy-btn {
+    .nav-menu a {
         font-size: 1rem;
     }
 
     section {
+        padding: 50px 12px;
+    }
+
+    .certifications,
+    .projects {
         padding: 50px 12px;
     }
 
@@ -1821,57 +1853,24 @@ section {
 }
 
 
-.yayy-btn {
-    background: transparent !important;
-    box-shadow: none !important;
-    border: none !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-    color: var(--text-primary) !important;
-    font-size: 1.02rem !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.35px;
-    font-family: var(--font-display) !important;
-    opacity: 0.95;
-    position: relative;
-    display: inline-block !important;
-    vertical-align: baseline !important;
-    line-height: inherit !important;
-    height: auto !important;
-    width: auto !important;
+/* Apparition au défilement (classes ajoutées par le JavaScript, retirées ensuite
+   pour que les effets :hover des cartes fonctionnent). Ce bloc doit rester en fin de fichier. */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.yayy-btn:hover {
-    transform: none !important;
-    filter: none !important;
+.reveal.visible {
     opacity: 1;
-    color: var(--accent-color) !important;
-    box-shadow: none !important;
+    transform: none;
 }
 
-.yayy-btn:active {
-    transform: none !important;
-}
-
-.yayy-btn::after {
-    content: '';
-    position: absolute;
-    bottom: -5px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 2px;
-    background: var(--accent-color);
-    transition: var(--transition);
-}
-
-.yayy-btn:hover::after {
-    width: 100%;
-}
-
-.fa-whatsapp {
-    font-size: 2.5rem;
-    color: #0071e3;
+@media (max-width: 768px) {
+    .reveal {
+        transform: translateY(16px);
+        transition-duration: 0.45s;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
